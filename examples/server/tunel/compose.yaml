@@ -1,0 +1,28 @@
+name: tunel
+
+services:
+  cloudflared:
+    # Versão fixa: só muda quando você trocar o número aqui
+    image: cloudflare/cloudflared:2026.12.2
+    command: tunnel --no-autoupdate run
+    restart: unless-stopped
+    environment:
+      # O valor vem do arquivo .env, que fica só neste PC
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?cole o token no arquivo .env}
+      TUNNEL_METRICS: 127.0.0.1:20241
+    mem_limit: 256m
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      # Só fica "healthy" quando está conectado ao Cloudflare
+      test: ["CMD", "cloudflared", "tunnel", "--metrics", "127.0.0.1:20241", "ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks:
+      - tunel
+
+networks:
+  # O túnel só enxerga os projetos que também estão nesta rede
+  tunel:
+    external: true

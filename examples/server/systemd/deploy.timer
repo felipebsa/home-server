@@ -1,0 +1,9 @@
+[Unit]
+Description=Verifica o GitHub a cada minuto
+
+[Timer]
+OnStartupSec=1min
+OnUnitInactiveSec=1min
+
+[Install]
+WantedBy=timers.target

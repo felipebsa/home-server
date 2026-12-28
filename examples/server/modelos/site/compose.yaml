@@ -1,0 +1,26 @@
+# Só site: o repositório em codigo/ já tem um Dockerfile que serve as páginas na porta 8080
+services:
+  web:
+    build: ./codigo
+    restart: unless-stopped
+    ports:
+      # 127.0.0.1: só este PC abre esta porta. Troque 8101 por uma livre
+      - "127.0.0.1:8101:8080"
+    mem_limit: 256m
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-qO/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+    networks:
+      default:
+      # Rede do túnel: o cloudflared encontra o site como http://meusite:8080
+      # Sem esta rede, o projeto continua só neste PC
+      tunel:
+        aliases: [meusite]
+
+networks:
+  tunel:
+    external: true

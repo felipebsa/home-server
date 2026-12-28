@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# copiar-railway NOME        baixa uma cópia do banco do Railway para backups/NOME
+# copiar-railway NOME ID     guarda antes o "Service Instance ID" do Postgres no Railway
+# Só lê o Railway, por SSH. Não muda nada lá nem no banco daqui: isso é o "restaurar".
+set -euo pipefail
+umask 077
+RAIZ="${SERVIDOR:-$HOME/servidor}"
+CHAVE="$HOME/.ssh/railway_ed25519"
+nome="${1:?Uso: copiar-railway NOME [ID]}"
+pasta="$RAIZ/projetos/$nome"
+[ -f "$pasta/compose.yaml" ] || { echo "Projeto não encontrado: $nome"; exit 1; }
+if [ -n "${2:-}" ]; then
+  [[ "$2" =~ ^[0-9a-f-]{36}$ ]] || { echo "Esse ID não tem o formato esperado."; exit 1; }
+  echo "$2" > "$pasta/.railway-id"
+fi
+[ -f "$pasta/.railway-id" ] || { echo "Falta o Service Instance ID do Postgres de '$nome'."; exit 1; }
+id=$(cat "$pasta/.railway-id")
+
+# roda dentro do container do banco no Railway; lá o pg_dump já acha usuário e senha (PGUSER, PGPASSWORD...), então nada disso passa por aqui
+remoto() { ssh -T -i "$CHAVE" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 "$id@ssh.railway.com" "$1" </dev/null 2> >(sed -E 's#://[^[:space:]]*#://(escondido)#g' >&2); }
+LER="PGOPTIONS='-c default_transaction_read_only=on'"
+
+destino="$RAIZ/backups/$nome"
+mkdir -p "$destino"
+arquivo="$destino/$(date +%Y-%m-%d_%H%M%S)_railway.dump"
+trap 'rm -f "$arquivo.parcial"' EXIT
+remoto "$LER pg_dump -Fc --no-owner --no-acl" > "$arquivo.parcial" || { echo "Não consegui copiar. Nada foi alterado."; exit 1; }
+docker run --rm -i postgres:18-alpine pg_restore --list < "$arquivo.parcial" >/dev/null || { echo "A cópia veio incompleta e foi descartada."; exit 1; }
+
+echo "Linhas por tabela no Railway:"
+remoto "$LER psql -XAt -F ': ' -c \"select table_name, (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from %I.%I', table_schema, table_name), false, true, '')))[1]::text from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE' order by 1\""
+mv "$arquivo.parcial" "$arquivo"
+echo
+echo "Cópia guardada. Para trazer estes dados para o projeto daqui:"
+echo "  ~/servidor/bin/restaurar $nome $(basename "$arquivo")"

@@ -1,0 +1,70 @@
+# Site, API (FastAPI) e PostgreSQL. Espera codigo/backend com Dockerfile e codigo/frontend com os arquivos do site
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    # sem "ports": só os containers deste projeto enxergam o banco
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata18:/var/lib/postgresql
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./codigo/backend
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      UVICORN_ROOT_PATH: /api
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 512m
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      # Ao iniciar, confere a cada 5s; depois, a cada 30s para poupar o processador
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 60s
+      start_interval: 5s
+
+  web:
+    build:
+      context: .
+      dockerfile: web.Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8102:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 128m
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-qO/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 5s
+      retries: 6
+    networks:
+      default:
+      tunel:
+        aliases: [meuapp]
+
+volumes:
+  pgdata18:
+
+networks:
+  tunel:
+    external: true

@@ -1,0 +1,7 @@
+[Unit]
+Description=Backup dos bancos do servidor
+
+[Service]
+Type=oneshot
+ExecStart=%h/servidor/bin/backup
+TimeoutStartSec=30min

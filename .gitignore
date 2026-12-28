@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.dump
+*.parcial
+*.log
+*.pem
+*_ed25519
+.railway-id
+.DS_Store

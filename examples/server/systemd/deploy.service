@@ -1,0 +1,7 @@
+[Unit]
+Description=Publica projetos com commit novo na main
+
+[Service]
+Type=oneshot
+ExecStart=%h/servidor/bin/deploy --todos
+TimeoutStartSec=30min

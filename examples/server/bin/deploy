@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# deploy NOME      publica a versão mais nova da main, mesmo sem mudança
+# deploy --todos   publica só os projetos com commit novo (usado pelo timer)
+set -uo pipefail
+shopt -s nullglob  # lista vazia de projetos não é erro
+RAIZ="${SERVIDOR:-$HOME/servidor}/projetos"
+
+subir() { docker compose up -d --build --wait --wait-timeout 90; }
+
+publicar() {
+  local nome="$1" forcar="$2" dir="$RAIZ/$1" atual novo
+  [ -d "$dir/codigo/.git" ] || { echo "[$nome] projeto não encontrado"; return 1; }
+  cd "$dir" || return 1
+  exec 9>.deploy.lock
+  flock -n 9 || { echo "[$nome] já tem um deploy rodando"; return 0; }
+
+  git -C codigo fetch -q origin main || { echo "[$nome] não consegui falar com o GitHub"; return 1; }
+  atual=$(git -C codigo rev-parse HEAD)
+  novo=$(git -C codigo rev-parse origin/main)
+  if [ "$forcar" = nao ]; then
+    [ "$atual" = "$novo" ] && return 0
+    # não insiste a cada minuto num commit que já falhou
+    [ "$(cat .falhou 2>/dev/null)" = "$novo" ] && return 0
+  fi
+
+  echo "[$nome] publicando ${novo:0:7} (antes: ${atual:0:7})"
+  git -C codigo checkout -q --detach "$novo" || { echo "[$nome] há arquivos alterados à mão em codigo/"; return 1; }
+  if subir; then
+    rm -f .falhou
+    echo "[$nome] no ar: ${novo:0:7}"
+    return 0
+  fi
+
+  echo "[$nome] FALHOU"
+  docker compose logs --tail 20
+  echo "$novo" > .falhou
+  if [ "$atual" != "$novo" ]; then
+    echo "[$nome] voltando para ${atual:0:7}"
+    git -C codigo checkout -q --detach "$atual" && subir && echo "[$nome] versão anterior no ar"
+  fi
+  return 1
+}
+
+case "${1:-}" in
+  "") echo "Uso: deploy NOME | deploy --todos"; echo "Projetos: $(ls "$RAIZ" | tr '\n' ' ')"; exit 1 ;;
+  --todos)
+    erro=0
+    for d in "$RAIZ"/*/; do ( publicar "$(basename "$d")" nao ) || erro=1; done
+    exit $erro ;;
+  *) publicar "$1" sim ;;
+esac

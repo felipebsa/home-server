@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup diário às 3h
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+# se o PC estava desligado às 3h, roda quando ligar
+Persistent=true
+
+[Install]
+WantedBy=timers.target

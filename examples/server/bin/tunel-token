@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Guarda o token do túnel no .env sem mostrar na tela e liga o túnel.
+# Aceita o comando "docker run ..." inteiro ou só o token.
+set -euo pipefail
+pasta="${TUNEL_DIR:-$HOME/servidor/tunel}"
+
+echo "Cole aqui o comando copiado do Cloudflare (Ctrl+Shift+V) e aperte Enter."
+echo "Nada vai aparecer na tela. É de propósito, para o token não ficar visível."
+IFS= read -rs texto
+echo
+
+token=$(grep -oE 'eyJ[A-Za-z0-9+/_=-]{80,}' <<<"$texto" | head -n1 || true)
+if [[ -z "$token" ]]; then
+  echo "Não encontrei o token no que foi colado. Nada foi alterado."
+  exit 1
+fi
+
+umask 077
+printf 'TUNNEL_TOKEN=%s\n' "$token" > "$pasta/.env.novo"
+mv "$pasta/.env.novo" "$pasta/.env"
+echo "Token guardado. Ligando o túnel..."
+
+if docker compose --project-directory "$pasta" up -d --wait --wait-timeout 60; then
+  echo "Pronto: túnel conectado ao Cloudflare."
+else
+  echo "O túnel não conectou. O token pode ser antigo ou ter vindo cortado."
+  exit 1
+fi

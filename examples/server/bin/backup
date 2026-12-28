@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# backup          copia o banco de todos os projetos que têm um serviço "db"
+# backup NOME     copia só um projeto
+set -uo pipefail
+shopt -s nullglob
+umask 077   # só o seu usuário lê os arquivos
+RAIZ="${SERVIDOR:-$HOME/servidor}"
+DIAS=14
+
+copiar() {
+  local nome="$1" destino="$RAIZ/backups/$1" arquivo parcial i
+  cd "$RAIZ/projetos/$nome" || return 1
+  mkdir -p "$destino"
+  # logo depois de ligar o PC o banco pode demorar um pouco
+  for i in $(seq 1 30); do
+    docker compose exec -T db sh -c 'pg_isready -q -U "$POSTGRES_USER" -d "$POSTGRES_DB"' </dev/null 2>/dev/null && break
+    [ "$i" = 30 ] && { echo "[$nome] FALHOU: banco não respondeu"; return 1; }
+    sleep 2
+  done
+  arquivo="$destino/$(date +%Y-%m-%d_%H%M%S).dump"
+  parcial="$arquivo.parcial"
+  if docker compose exec -T db sh -c 'pg_dump -Fc --no-owner -U "$POSTGRES_USER" "$POSTGRES_DB"' </dev/null > "$parcial" \
+     && docker compose exec -T db pg_restore --list < "$parcial" >/dev/null; then
+    mv "$parcial" "$arquivo"
+    echo "[$nome] ok: $arquivo ($(du -h "$arquivo" | cut -f1))"
+    # só apaga os antigos depois que o novo deu certo
+    find "$destino" -maxdepth 1 -type f -name '*.dump' -mtime "+$DIAS" -delete
+  else
+    rm -f "$parcial"
+    echo "[$nome] FALHOU: a cópia não ficou completa"
+    return 1
+  fi
+}
+
+if [ $# -gt 0 ]; then ( copiar "$1" ); exit; fi
+erro=0
+for d in "$RAIZ"/projetos/*/; do
+  # guarda a lista antes de procurar: com "| grep -q" o projeto podia ser pulado sem aviso
+  servicos=$(cd "$d" && docker compose config --services) || { echo "[$(basename "$d")] FALHOU: compose.yaml com erro"; erro=1; continue; }
+  grep -qx db <<<"$servicos" || continue
+  ( copiar "$(basename "$d")" ) || erro=1
+done
+exit $erro
