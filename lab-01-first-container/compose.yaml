@@ -1,0 +1,13 @@
+services:
+  web:
+    # Imagem: o "pacote pronto" que o container executa
+    image: nginx:alpine
+    # Volta sozinho se cair ou se o PC reiniciar
+    restart: unless-stopped
+    # endereço:porta no PC : porta dentro do container
+    # 127.0.0.1 = só este PC consegue acessar
+    ports:
+      - "127.0.0.1:8190:80"
+    # Pasta do PC que aparece dentro do container (ro = só leitura)
+    volumes:
+      - ./site:/usr/share/nginx/html:ro

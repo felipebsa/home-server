@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: so-para-o-lab
+      POSTGRES_DB: lab
+    volumes:
+      - dados:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U lab -d lab"]
+      interval: 1s
+      retries: 60
+
+  # faz o papel da API, que o restaurar desliga antes de trocar os bancos
+  api:
+    image: postgres:18-alpine
+    command: sleep infinity
+    init: true
+
+volumes:
+  dados:
