@@ -22,7 +22,9 @@ Subdomínio é de graça. Com um domínio eu posso ter quantos projetos quiser: 
 ## Nuvem laranja e nuvem cinza
 
 - **Proxied (laranja)**: o visitante fala com o Cloudflare, que fala com o meu servidor. O endereço da minha casa não aparece.
-- **DNS only (cinza)**: o Cloudflare só responde o endereço, e o visitante vai direto. Deixei o meu site principal assim, porque ele fica hospedado em outro lugar.
+- **DNS only (cinza)**: o Cloudflare só responde o endereço, e o visitante vai direto. Uso nos nomes que levam a outros serviços, como o `www` e os registros de e-mail.
+
+O meu site principal ficou cinza enquanto tava no Netlify. Em 29/12/2026 eu [passei ele pro Cloudflare](../04-static-site-on-workers/notes.pt-BR.md).
 
 ## Cuidado na troca
 

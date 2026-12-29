@@ -40,6 +40,7 @@ It already works on the server. What is left is studying it properly, with the [
 
 - [ ] Domain and DNS (in use, to study)
 - [ ] Tunnel and TLS (in use, to study)
+- [x] A static site on Workers, with the main domain
 - [ ] Proxy, CDN and cache
 - [ ] Cloudflare Access, to ask for a login before the project opens
 
