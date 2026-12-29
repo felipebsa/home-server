@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# guardar-segredo PROJETO NOME   guarda uma senha ou chave no .env do projeto sem mostrar na tela
+set -euo pipefail
+projeto="${1:?Uso: guardar-segredo PROJETO NOME}"; nome="${2:?Uso: guardar-segredo PROJETO NOME}"
+env="${SERVIDOR:-$HOME/servidor}/projetos/$projeto/.env"
+[ -f "$env" ] || { echo "Não encontrei $env"; exit 1; }
+[[ "$nome" =~ ^[A-Z][A-Z0-9_]*$ ]] || { echo "Nome inválido: $nome"; exit 1; }
+
+echo "Cole o valor de $nome (Ctrl+Shift+V) e aperte Enter. Nada aparece na tela, de propósito."
+IFS= read -rs valor; echo
+valor="${valor//[[:space:]]/}"
+[[ "$valor" =~ ^[A-Za-z0-9._+/=-]{8,}$ ]] || { echo "Isso não parece uma chave. Nada foi alterado."; exit 1; }
+if [ "$nome" = RESEND_API_KEY ] && [[ "$valor" != re_* ]]; then echo "A chave do Resend começa com re_. Nada foi alterado."; exit 1; fi
+
+umask 077
+{ grep -v "^$nome=" "$env" || true; printf '%s=%s\n' "$nome" "$valor"; } > "$env.novo"
+mv "$env.novo" "$env"
+echo "Guardado. Para valer: ~/servidor/bin/deploy $projeto"

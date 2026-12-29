@@ -69,7 +69,14 @@ cp .env.example .env
 chmod 600 .env
 ```
 
-Preencha o `.env` com valores gerados por `openssl rand -hex 32`.
+Preencha o `.env` com valores gerados por `openssl rand -hex 32`. Pra uma chave que vem de outro serviço, como o de e-mail, use o script abaixo. Ele pede o valor sem mostrar, então a chave não fica no histórico do terminal:
+
+```bash
+~/servidor/bin/guardar-segredo meusite RESEND_API_KEY
+~/servidor/bin/deploy meusite
+```
+
+A primeira palavra é o projeto e a segunda é o **nome** da variável, nunca a chave em si. A variável também precisa estar em `environment` no `compose.yaml`.
 
 Notas: [Compose, verificação de saúde e limites](../notes/docker/02-compose-health-limits/notes.pt-BR.md) e [Portas, redes e o proxy reverso](../notes/docker/03-ports-networks-proxy/notes.pt-BR.md).
 
@@ -126,6 +133,10 @@ Notas: [Domínio e DNS](../notes/cloudflare/01-domain-and-dns/notes.pt-BR.md), [
 Reinicie o PC e abra o site sem mexer em mais nada. Se abrir, o servidor se vira sozinho depois de uma queda de energia, desde que o PC ligue de novo. Muitas BIOS têm uma opção pra isso, geralmente chamada "Restore on AC power loss".
 
 Desligue também a suspensão automática nas configurações de energia do Mint.
+
+## 9. Site estático pode ficar fora do PC (opcional)
+
+Um site sem API nem banco pode rodar direto no Cloudflare e continuar no ar com o PC desligado. O passo a passo tá em [Um site estático no Cloudflare Workers](../notes/cloudflare/04-static-site-on-workers/notes.pt-BR.md).
 
 ## Quando algo der errado
 
