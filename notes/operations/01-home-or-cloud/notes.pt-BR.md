@@ -22,6 +22,10 @@ O servidor de casa não substituiu a nuvem. Ele assumiu a parte que não precisa
 
 Então um sistema de empresa, de que pessoas dependem, fica na nuvem, e projeto de portfólio e de estudo vem pra casa.
 
+## Site estático é um caso à parte
+
+Um site sem API nem banco pode ficar no ar na nuvem de graça, então não ganha nada em depender do meu PC. Foi por isso que eu [passei o meu site principal pro Cloudflare](../../cloudflare/04-static-site-on-workers/notes.pt-BR.md). O servidor de casa é pro que precisa de um processo ou de um banco rodando.
+
 ## O que custa dinheiro na nuvem
 
 No Railway, a memória é cobrada pelo tempo em uso, mesmo sem visitante. Quando olhei o meu próprio consumo, dividir um PostgreSQL só entre os projetos economizaria pouco, e uma falha derrubaria todos. Tirar projetos inteiros que não precisavam estar lá economizou muito mais.

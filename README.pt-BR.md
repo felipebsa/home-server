@@ -17,7 +17,9 @@ Rodando desde 27 de dezembro de 2026. Os projetos com endereço público abrem p
 | Democrápsulas | FastAPI, PostgreSQL | [democrapsulas.felipebsa.com.br](https://democrapsulas.felipebsa.com.br) |
 | Nidaris | FastAPI, PostgreSQL, Next.js | [nidaris.felipebsa.com.br](https://nidaris.felipebsa.com.br) |
 
-Se um desses links estiver fora, o PC pode estar desligado ou sem internet. A nota [Casa ou nuvem](notes/operations/01-home-or-cloud/notes.pt-BR.md) explica por que eu aceito isso em alguns projetos e em outros não.
+O meu site principal, [felipebsa.com.br](https://felipebsa.com.br), não depende do PC. Ele é estático e roda no Cloudflare Workers, como explico [nessa nota](notes/cloudflare/04-static-site-on-workers/notes.pt-BR.md).
+
+Se um dos links da tabela estiver fora, o PC pode estar desligado ou sem internet. A nota [Casa ou nuvem](notes/operations/01-home-or-cloud/notes.pt-BR.md) explica por que eu aceito isso em alguns projetos e em outros não.
 
 ## Como funciona
 
@@ -74,6 +76,7 @@ Os temas que eu ainda quero estudar tão no [ROADMAP.pt-BR.md](ROADMAP.pt-BR.md)
 | Cloudflare | Domínio, nameservers e DNS | [English](notes/cloudflare/01-domain-and-dns/notes.en.md) | [Português](notes/cloudflare/01-domain-and-dns/notes.pt-BR.md) |
 | Cloudflare | Túnel, HTTPS e TLS | [English](notes/cloudflare/02-tunnel-and-tls/notes.en.md) | [Português](notes/cloudflare/02-tunnel-and-tls/notes.pt-BR.md) |
 | Cloudflare | Guia de estudo (a estudar) | [English](notes/cloudflare/03-study-guide/notes.en.md) | [Português](notes/cloudflare/03-study-guide/notes.pt-BR.md) |
+| Cloudflare | Um site estático no Workers | [English](notes/cloudflare/04-static-site-on-workers/notes.en.md) | [Português](notes/cloudflare/04-static-site-on-workers/notes.pt-BR.md) |
 | Segurança | Segredos e o que expor | [English](notes/security/01-secrets-and-exposure/notes.en.md) | [Português](notes/security/01-secrets-and-exposure/notes.pt-BR.md) |
 | Operação | Casa ou nuvem | [English](notes/operations/01-home-or-cloud/notes.en.md) | [Português](notes/operations/01-home-or-cloud/notes.pt-BR.md) |
 
@@ -82,6 +85,7 @@ Os temas que eu ainda quero estudar tão no [ROADMAP.pt-BR.md](ROADMAP.pt-BR.md)
 - Depois de reiniciar o PC, os serviços voltaram sozinhos.
 - Um commit real entrou no ar 55 segundos depois do push.
 - Dois bancos vieram da nuvem com o mesmo número de linhas em todas as tabelas.
+- O site principal saiu do Netlify pro Cloudflare, e as páginas, os redirecionamentos e a página 404 foram conferidos no endereço novo.
 - Os três labs rodam do começo ao fim.
 
 Não testei: queda de energia longa, falha do disco e muito acesso ao mesmo tempo.

@@ -10,6 +10,7 @@ What runs on my server. [setup/README.md](../../setup/README.md) shows where eac
 | `bin/backup` | Copies the PostgreSQL database of every project |
 | `bin/restaurar` | Lists the copies or restores one |
 | `bin/tunel-token` | Saves the tunnel token without showing it and starts the tunnel |
+| `bin/guardar-segredo` | Saves a password or key in a project's `.env` without showing it |
 | `bin/copiar-railway` | Copies a database from Railway over SSH, only reading |
 | `systemd/` | Timers for the deploy (every minute) and the backup (03:00) |
 | `tunel/` | Compose file of the Cloudflare tunnel |

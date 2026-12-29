@@ -17,7 +17,9 @@ Running since December 27, 2026. Projects with a public address open from the in
 | Democrápsulas | FastAPI, PostgreSQL | [democrapsulas.felipebsa.com.br](https://democrapsulas.felipebsa.com.br) |
 | Nidaris | FastAPI, PostgreSQL, Next.js | [nidaris.felipebsa.com.br](https://nidaris.felipebsa.com.br) |
 
-If one of these links is down, the PC may be off or without internet. [Home or cloud](notes/operations/01-home-or-cloud/notes.en.md) explains why I accept that for some projects and not for others.
+My main site, [felipebsa.com.br](https://felipebsa.com.br), does not depend on the PC. It is static and runs on Cloudflare Workers, as explained in [this note](notes/cloudflare/04-static-site-on-workers/notes.en.md).
+
+If one of the links in the table is down, the PC may be off or without internet. [Home or cloud](notes/operations/01-home-or-cloud/notes.en.md) explains why I accept that for some projects and not for others.
 
 ## How it works
 
@@ -74,6 +76,7 @@ The topics I still want to study are in [ROADMAP.md](ROADMAP.md).
 | Cloudflare | Domain, nameservers and DNS | [English](notes/cloudflare/01-domain-and-dns/notes.en.md) | [Português](notes/cloudflare/01-domain-and-dns/notes.pt-BR.md) |
 | Cloudflare | Tunnel, HTTPS and TLS | [English](notes/cloudflare/02-tunnel-and-tls/notes.en.md) | [Português](notes/cloudflare/02-tunnel-and-tls/notes.pt-BR.md) |
 | Cloudflare | Study guide (to study) | [English](notes/cloudflare/03-study-guide/notes.en.md) | [Português](notes/cloudflare/03-study-guide/notes.pt-BR.md) |
+| Cloudflare | A static site on Workers | [English](notes/cloudflare/04-static-site-on-workers/notes.en.md) | [Português](notes/cloudflare/04-static-site-on-workers/notes.pt-BR.md) |
 | Security | Secrets and what to expose | [English](notes/security/01-secrets-and-exposure/notes.en.md) | [Português](notes/security/01-secrets-and-exposure/notes.pt-BR.md) |
 | Operations | Home or cloud | [English](notes/operations/01-home-or-cloud/notes.en.md) | [Português](notes/operations/01-home-or-cloud/notes.pt-BR.md) |
 
@@ -82,6 +85,7 @@ The topics I still want to study are in [ROADMAP.md](ROADMAP.md).
 - After restarting the PC, the services came back on their own.
 - A real commit went live 55 seconds after the push.
 - Two databases came from the cloud with the same number of rows in every table.
+- The main site moved from Netlify to Cloudflare, and the pages, redirects and 404 page were checked on the new address.
 - The three labs run from start to finish.
 
 Not tested: a long power cut, a disk failure and heavy traffic.

@@ -14,7 +14,7 @@ Passwords and keys stay in a `.env` file next to `compose.yaml`, outside Git and
 
 ## How they leak without anyone noticing
 
-- **Terminal history**: a command with a password inside stays saved in a file. That is why [`tunel-token`](../../../examples/server/bin/tunel-token) asks for the token without showing it.
+- **Terminal history**: a command with a password inside stays saved in a file. That is why [`tunel-token`](../../../examples/server/bin/tunel-token) and [`guardar-segredo`](../../../examples/server/bin/guardar-segredo) ask for the value without showing it.
 - **Error messages**: a program that fails to connect may print the whole address, password included. The copy script hides addresses in the errors.
 - **Screenshots** of a settings page.
 
@@ -29,6 +29,18 @@ If a secret appeared where it should not, deleting the message is not enough. Th
 - Is there test data or a default password?
 
 If a project has no login and lets people delete things, it stays only on this PC.
+
+## The robots arrive fast
+
+Two days after I published the first subdomain, about a quarter of the requests in 24 hours came from robots looking for `.env` files and known flaws. Some tried names I never created, such as `app.` and `dev.`.
+
+None of the attempts I found got any content back. I also asked each of my addresses for `/.env` and `/.git/config`, and all of them answered 404. It is a quick check to repeat after publishing:
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://YOUR-ADDRESS/.env
+```
+
+It also means that the number of requests in the dashboard is not the number of visitors.
 
 ## The layers here
 

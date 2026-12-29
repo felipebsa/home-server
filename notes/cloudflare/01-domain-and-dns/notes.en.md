@@ -22,7 +22,9 @@ Subdomains are free. With one domain I can have as many projects as I want: `woo
 ## Orange cloud and grey cloud
 
 - **Proxied (orange)**: the visitor talks to Cloudflare, which talks to my server. The address of my home does not appear.
-- **DNS only (grey)**: Cloudflare only answers the address, and the visitor goes straight there. I left my main site like this, because it is hosted elsewhere.
+- **DNS only (grey)**: Cloudflare only answers the address, and the visitor goes straight there. I use it for names that lead to other services, such as `www` and the email records.
+
+My main site was grey while it was on Netlify. On 2026-12-29 I [moved it to Cloudflare](../04-static-site-on-workers/notes.en.md).
 
 ## Be careful when changing
 

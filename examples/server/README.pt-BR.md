@@ -10,6 +10,7 @@ O que roda no meu servidor. O [setup/README.pt-BR.md](../../setup/README.pt-BR.m
 | `bin/backup` | Copia o banco PostgreSQL de todos os projetos |
 | `bin/restaurar` | Lista as cópias ou restaura uma |
 | `bin/tunel-token` | Guarda o token do túnel sem mostrar e liga o túnel |
+| `bin/guardar-segredo` | Guarda uma senha ou chave no `.env` de um projeto sem mostrar |
 | `bin/copiar-railway` | Copia um banco do Railway por SSH, só lendo |
 | `systemd/` | Timers do deploy (a cada minuto) e do backup (03:00) |
 | `tunel/` | Arquivo do Compose do túnel do Cloudflare |

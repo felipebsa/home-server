@@ -40,6 +40,7 @@ Já funciona no servidor. O que falta é estudar direito, com o [guia de estudo]
 
 - [ ] Domínio e DNS (em uso, a estudar)
 - [ ] Túnel e TLS (em uso, a estudar)
+- [x] Um site estático no Workers, com o domínio principal
 - [ ] Proxy, CDN e cache
 - [ ] Cloudflare Access, pra pedir login antes de o projeto abrir
 

@@ -22,6 +22,10 @@ The home server did not replace the cloud. It took over the part that did not ne
 
 So a business system that people depend on stays in the cloud, and portfolio and study projects come home.
 
+## Static sites are a special case
+
+A site without an API or a database can stay up in the cloud for free, so it gains nothing from depending on my PC. I [moved my main site to Cloudflare](../../cloudflare/04-static-site-on-workers/notes.en.md) for that reason. The home server is for what needs a process or a database running.
+
 ## What costs money in the cloud
 
 On Railway, memory is charged for the time it is in use, even with no visitors. When I looked at my own usage, sharing a single PostgreSQL among projects would save little, and one failure would take all of them down. Removing whole projects that did not need to be there saved much more.
