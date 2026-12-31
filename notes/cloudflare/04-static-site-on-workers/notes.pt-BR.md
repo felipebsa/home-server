@@ -2,7 +2,7 @@
 
 [English](notes.en.md)
 
-Data: 29/12/2026.
+Data: 29/12/2026. Atualizada em 31/12/2026, depois de mudar um segundo site.
 
 O meu site principal, [felipebsa.com.br](https://felipebsa.com.br), é só HTML, CSS e imagens. Ele não precisa do meu PC, então eu passei ele do Netlify pro Cloudflare Workers. Agora ele continua no ar mesmo com o PC desligado.
 
@@ -60,11 +60,23 @@ O Cloudflare não aceita o domínio no Worker enquanto existir um CNAME com o me
 
 1. Anote o registro antigo, pra conseguir voltar atrás.
 2. Em **DNS > Records**, apague só o CNAME do domínio principal.
-3. Logo depois, no Worker: **Settings > Domains & Routes > Add > Custom domain**.
+3. Logo depois, no Worker: aba **Domains**, no topo da página, e adicione um domínio próprio. Não é o **Domains** do menu lateral. Digite o endereço inteiro, com o subdomínio.
 
 Entre o passo 2 e o 3 o site fica fora do ar, por isso fiz um logo depois do outro. O Cloudflare cria o registro novo e o certificado.
 
 O `www` é outro nome, com registro próprio. O meu ainda passa pelo Netlify, que só redireciona pro endereço sem `www`.
+
+### Quando o endereço tava no túnel
+
+O Woodshop rodava no meu PC, então o endereço dele levava ao túnel. A ordem foi:
+
+1. No túnel, apagar a rota desse endereço.
+2. No DNS, conferir se o CNAME dele também saiu e, se não, apagar.
+3. Adicionar o domínio próprio no Worker.
+
+Deixei o container ligado no PC até testar o endereço novo. Pra voltar atrás, era só criar a rota de novo.
+
+Na primeira vez eu adicionei o domínio sem o subdomínio, e o site ficou fora do ar com o erro 1016 até eu perceber. Esse erro quer dizer que o Cloudflare não sabe pra onde mandar o endereço. O passo só termina quando o endereço aparece na lista da aba **Domains**.
 
 ## O que eu aprendi
 

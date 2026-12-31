@@ -14,9 +14,9 @@ A small program, `cloudflared`, runs on the PC and opens a connection **from the
 
 The path of a request:
 
-1. The browser asks for `woodshop.felipebsa.com.br` and reaches Cloudflare.
+1. The browser asks for `aureaden.felipebsa.com.br` and reaches Cloudflare.
 2. Cloudflare looks up the rule for that name and sends the request through the tunnel.
-3. `cloudflared` delivers it to `http://woodshop:8080`, on the Docker network.
+3. `cloudflared` delivers it to `http://aureaden:8080`, on the Docker network.
 
 A name with no rule gets a 404.
 

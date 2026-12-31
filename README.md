@@ -12,12 +12,11 @@ Running since December 27, 2026. Projects with a public address open from the in
 
 | Project | Stack | Address |
 |---|---|---|
-| Woodshop | Static site | [woodshop.felipebsa.com.br](https://woodshop.felipebsa.com.br) |
 | Aurea Den | FastAPI, PostgreSQL | [aureaden.felipebsa.com.br](https://aureaden.felipebsa.com.br) |
 | Democrápsulas | FastAPI, PostgreSQL | [democrapsulas.felipebsa.com.br](https://democrapsulas.felipebsa.com.br) |
 | Nidaris | FastAPI, PostgreSQL, Next.js | [nidaris.felipebsa.com.br](https://nidaris.felipebsa.com.br) |
 
-My main site, [felipebsa.com.br](https://felipebsa.com.br), does not depend on the PC. It is static and runs on Cloudflare Workers, as explained in [this note](notes/cloudflare/04-static-site-on-workers/notes.en.md).
+Two static sites do not depend on the PC: my main site, [felipebsa.com.br](https://felipebsa.com.br), and [Woodshop](https://woodshop.felipebsa.com.br), which started on this server. Both run on Cloudflare Workers, as explained in [this note](notes/cloudflare/04-static-site-on-workers/notes.en.md).
 
 If one of the links in the table is down, the PC may be off or without internet. [Home or cloud](notes/operations/01-home-or-cloud/notes.en.md) explains why I accept that for some projects and not for others.
 
@@ -85,7 +84,7 @@ The topics I still want to study are in [ROADMAP.md](ROADMAP.md).
 - After restarting the PC, the services came back on their own.
 - A real commit went live 55 seconds after the push.
 - Two databases came from the cloud with the same number of rows in every table.
-- The main site moved from Netlify to Cloudflare, and the pages, redirects and 404 page were checked on the new address.
+- The main site moved from Netlify to Cloudflare, and Woodshop from the PC to Cloudflare, and the pages, redirects and 404 page were checked on the new addresses.
 - The three labs run from start to finish.
 
 Not tested: a long power cut, a disk failure and heavy traffic.

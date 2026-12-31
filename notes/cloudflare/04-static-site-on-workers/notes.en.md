@@ -2,7 +2,7 @@
 
 [Português](notes.pt-BR.md)
 
-Date: 2026-12-29.
+Date: 2026-12-29. Updated on 2026-12-31, after moving a second site.
 
 My main site, [felipebsa.com.br](https://felipebsa.com.br), is only HTML, CSS and images. It does not need my PC, so I moved it from Netlify to Cloudflare Workers. It now stays up even when the PC is off.
 
@@ -60,11 +60,23 @@ Cloudflare does not accept the domain in the Worker while a CNAME with the same 
 
 1. Write down the old record, to be able to go back.
 2. In **DNS > Records**, delete only the CNAME of the main domain.
-3. Right after, in the Worker: **Settings > Domains & Routes > Add > Custom domain**.
+3. Right after, in the Worker: **Domains** tab, at the top of the page, and add a custom domain. It is not the **Domains** item in the side menu. Type the whole address, including the subdomain.
 
 Between steps 2 and 3 the site is down, so I did one right after the other. Cloudflare creates the new record and the certificate.
 
 `www` is another name, with its own record. Mine still goes through Netlify, which only redirects to the address without `www`.
+
+### When the address was on the tunnel
+
+Woodshop ran on my PC, so its address led to the tunnel. The order was:
+
+1. In the tunnel, delete the route of that address.
+2. In DNS, check if its CNAME is gone too, and delete it if not.
+3. Add the custom domain in the Worker.
+
+I kept the container running on the PC until the new address was tested. To go back, I would only have to create the route again.
+
+At first I added the domain without the subdomain, and the site stayed down with error 1016 until I noticed. This error means that Cloudflare does not know where to send the address. The step is only done when the address appears in the list of the **Domains** tab.
 
 ## What I learned
 

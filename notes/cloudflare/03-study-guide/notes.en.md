@@ -62,8 +62,8 @@ These commands only read, and change nothing:
 
 ```bash
 dig +short NS felipebsa.com.br
-dig +short woodshop.felipebsa.com.br
-curl -sI https://woodshop.felipebsa.com.br
+dig +short aureaden.felipebsa.com.br
+curl -sI https://aureaden.felipebsa.com.br
 ```
 
 - The first shows who answers for the domain.

@@ -14,9 +14,9 @@ Um programa pequeno, o `cloudflared`, roda no PC e abre uma conexão **de dentro
 
 O caminho de um pedido:
 
-1. O navegador pede `woodshop.felipebsa.com.br` e chega no Cloudflare.
+1. O navegador pede `aureaden.felipebsa.com.br` e chega no Cloudflare.
 2. O Cloudflare procura a regra desse nome e manda o pedido pelo túnel.
-3. O `cloudflared` entrega em `http://woodshop:8080`, na rede do Docker.
+3. O `cloudflared` entrega em `http://aureaden:8080`, na rede do Docker.
 
 Um nome sem regra recebe um 404.
 
