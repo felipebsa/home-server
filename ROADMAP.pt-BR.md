@@ -48,5 +48,6 @@ Já funciona no servidor. O que falta é estudar direito, com o [guia de estudo]
 
 - [x] Decidir o que fica em casa e o que fica na nuvem
 - [ ] Aviso quando um site cair
-- [ ] Cabo de rede e nobreak
+- [x] Cabo de rede, com o Wi-Fi de reserva
+- [ ] Nobreak pro PC e pro roteador
   - Quanto tempo o servidor precisa aguentar numa queda de energia?

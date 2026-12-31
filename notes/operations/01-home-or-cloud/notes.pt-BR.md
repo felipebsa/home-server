@@ -32,6 +32,8 @@ No Railway, a memória é cobrada pelo tempo em uso, mesmo sem visitante. Quando
 
 ## O que limita o meu PC
 
-Ele tem um Intel i5-7500T, 11 GB de RAM e um SSD de 240 GB. Um projeto pequeno (site, API e banco) usa algumas centenas de MB, então a memória deve acabar antes do processador. O que falha primeiro é outra coisa: o Wi-Fi, a energia e o disco único.
+Ele tem um Intel i5-7500T, 11 GB de RAM e um SSD de 240 GB. Um projeto pequeno (site, API e banco) usa algumas centenas de MB, então a memória deve acabar antes do processador. O que falha primeiro é outra coisa: a energia, a internet e o disco único.
 
-Por ordem de prioridade: backup fora do PC, cabo de rede e nobreak.
+Em 30/12/2026 eu fiz um cabo de rede e liguei o PC no roteador com ele. A conexão tá em 1 Gb/s, e o Wi-Fi fica ligado de reserva.
+
+O que falta, por ordem de prioridade: backup fora do PC e nobreak.

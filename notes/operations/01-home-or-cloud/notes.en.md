@@ -32,6 +32,8 @@ On Railway, memory is charged for the time it is in use, even with no visitors. 
 
 ## What limits my PC
 
-It has an Intel i5-7500T, 11 GB of RAM and a 240 GB SSD. A small project (site, API and database) uses a few hundred MB, so memory should run out before the processor. What fails first is something else: Wi-Fi, power and the single disk.
+It has an Intel i5-7500T, 11 GB of RAM and a 240 GB SSD. A small project (site, API and database) uses a few hundred MB, so memory should run out before the processor. What fails first is something else: power, the internet connection and the single disk.
 
-In order of priority: backup outside the PC, an Ethernet cable and a UPS.
+On 2026-12-30 I made an Ethernet cable and connected the PC to the router with it. The link runs at 1 Gb/s, and Wi-Fi stays on as a fallback.
+
+What is left, in order of priority: backup outside the PC and a UPS.
