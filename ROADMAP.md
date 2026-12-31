@@ -48,5 +48,6 @@ It already works on the server. What is left is studying it properly, with the [
 
 - [x] Deciding what stays at home and what stays in the cloud
 - [ ] Alert when a site goes down
-- [ ] Ethernet cable and a UPS
+- [x] Ethernet cable, with Wi-Fi as a fallback
+- [ ] A UPS for the PC and the router
   - How long does the server need to stay on during a power cut?
